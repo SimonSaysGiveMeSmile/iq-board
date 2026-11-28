@@ -1,0 +1,21 @@
+# IQ × Board
+
+> IQ × Board is a Node.js web app and AI benchmark where LLM agents (Anthropic Claude, OpenAI GPT, xAI Grok, Google Gemini, plus a random-guessing baseline) take the Mensa Norway online IQ test: 35 visual matrix puzzles in 25 minutes, six answers each. Every agent runs in its own isolated Playwright browser, sees each puzzle as a screenshot, clicks an answer, and is scored by Mensa's own scoring service. A live dashboard shows each run and a leaderboard with a human reference score.
+
+- Kind: LLM evaluation / benchmark web app with live dashboard
+- Stack: Node.js, Express 5, ws (WebSocket), Playwright (Chromium), Anthropic SDK; plain HTML/CSS/JS frontend; Dockerfile for Railway
+- Run locally: `npm install && npx playwright install chromium && ADMIN_TOKEN=changeme node src/server.js` (http://localhost:3000)
+
+## Docs
+
+- [README](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/README.md): overview, providers, configuration, deploy
+- [Server](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/src/server.js): Express + WebSocket server and REST API
+- [Test session](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/src/session.js): Playwright agent that takes the test
+- [Prompts](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/src/prompt.js): system/question prompts and answer parsing
+- [Arena](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/src/arena.js): run queue, concurrency, persistence
+
+## Optional
+
+- [Providers](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/src/providers/index.js)
+- [Dashboard client](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/public/app.js)
+- [Dockerfile](https://github.com/SimonSaysGiveMeSmile/iq-board/blob/main/Dockerfile)
